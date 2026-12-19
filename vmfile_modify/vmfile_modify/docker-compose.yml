@@ -1,0 +1,9 @@
+services:
+  vmusage:
+    build: .
+    container_name: vmusage
+    restart: unless-stopped
+    # Published on the VM's localhost only, so nginx can reach it
+    # but nothing else on the network can.
+    ports:
+      - "127.0.0.1:5000:5000"
